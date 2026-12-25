@@ -3,7 +3,7 @@
     "description": "Share timesheets and statistics via URLs",
     "homepage": "https://www.kimai.org/store/customer-portal.html",
     "type": "kimai-plugin",
-    "version": "4.6.0",
+    "version": "4.7.0",
     "keywords": [
         "kimai",
         "kimai-plugin"
@@ -37,7 +37,7 @@
             "symfony/runtime": false
         },
         "platform": {
-            "php": "8.2"
+            "php": "8.3"
         },
         "preferred-install": {
             "*": "dist"

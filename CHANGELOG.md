@@ -1,3 +1,9 @@
+## Version 4.7.0
+
+Compatibility: requires minimum Kimai 2.25.0
+
+- Drop PHP 8.2 support in CI
+
 ## Version 4.6.0
 
 Compatibility: requires minimum Kimai 2.25.0
