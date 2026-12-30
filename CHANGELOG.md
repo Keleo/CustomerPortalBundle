@@ -4,6 +4,7 @@ Compatibility: requires minimum Kimai 2.25.0
 
 - Drop PHP 8.2 support in CI
 - Fix outdated tests and run them in CI
+- Added functional tests for all controller routes
 
 ## Version 4.6.0
 

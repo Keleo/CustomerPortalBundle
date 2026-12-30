@@ -151,6 +151,7 @@ class ManageController extends AbstractController
     }
 
     #[Route(path: '/{sharedProject}/{shareKey}/remove', name: 'remove_shared_project_timesheets', methods: ['GET', 'POST'])]
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function remove(SharedProjectTimesheet $sharedProject, string $shareKey): Response
     {
         if ($sharedProject->getShareKey() !== $shareKey) {
