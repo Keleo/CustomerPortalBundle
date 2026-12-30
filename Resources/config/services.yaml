@@ -11,7 +11,8 @@ services:
             - '../../Migrations/'
             - '../../Model/'
             - '../../Resources/'
-            - '../../Tests/'
+            - '../../tests/'
+            - '../../vendor/'
 
     KimaiPlugin\CustomerPortalBundle\Controller\:
         resource: '../../Controller'

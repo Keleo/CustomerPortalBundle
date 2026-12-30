@@ -3,7 +3,6 @@
 Compatibility: requires minimum Kimai 2.25.0
 
 - Drop PHP 8.2 support in CI
-- Renamed test directory from `tests/` to `Tests/`
 - Fix outdated tests and run them in CI
 
 ## Version 4.6.0
