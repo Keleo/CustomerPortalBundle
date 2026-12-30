@@ -7,18 +7,17 @@
  * that was distributed with this source code.
  */
 
-namespace KimaiPlugin\CustomerPortalBundle\tests\Model;
+namespace KimaiPlugin\CustomerPortalBundle\Tests\Model;
 
 use App\Entity\Timesheet;
 use App\Entity\User;
 use DateTime;
 use KimaiPlugin\CustomerPortalBundle\Model\RecordMergeMode;
 use KimaiPlugin\CustomerPortalBundle\Model\TimeRecord;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \KimaiPlugin\CustomerPortalBundle\Model\TimeRecord
- */
+#[CoversClass(TimeRecord::class)]
 class TimeRecordTest extends TestCase
 {
     /**
@@ -45,7 +44,8 @@ class TimeRecordTest extends TestCase
 
     public function testInvalidTimesheet(): void
     {
-        $this->expectErrorMessage('null given');
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Timesheet without begin date is not supported');
         TimeRecord::fromTimesheet(new Timesheet());
     }
 

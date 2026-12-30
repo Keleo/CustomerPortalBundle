@@ -7,7 +7,7 @@
  * that was distributed with this source code.
  */
 
-namespace KimaiPlugin\CustomerPortalBundle\tests\Service;
+namespace KimaiPlugin\CustomerPortalBundle\Tests\Service;
 
 use App\Entity\Project;
 use App\Repository\TimesheetRepository;

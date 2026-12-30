@@ -11,7 +11,7 @@ parameters:
   level: 8
   excludePaths:
     - vendor/(?)
-    - tests/(?)
+    - Tests/(?)
   scanDirectories:
     - Migrations/
   treatPhpDocTypesAsCertain: false

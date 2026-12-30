@@ -26,3 +26,4 @@ jobs:
             - run: composer validate --strict --no-check-version
             - run: PHP_CS_FIXER_IGNORE_ENV=1 composer codestyle-check
             - run: composer phpstan
+            - run: composer tests

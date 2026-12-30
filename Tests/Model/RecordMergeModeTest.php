@@ -7,7 +7,7 @@
  * that was distributed with this source code.
  */
 
-namespace KimaiPlugin\CustomerPortalBundle\tests\Model;
+namespace KimaiPlugin\CustomerPortalBundle\Tests\Model;
 
 use KimaiPlugin\CustomerPortalBundle\Model\RecordMergeMode;
 use PHPUnit\Framework\TestCase;

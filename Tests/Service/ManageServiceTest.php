@@ -7,20 +7,20 @@
  * that was distributed with this source code.
  */
 
-namespace KimaiPlugin\CustomerPortalBundle\tests\Service;
+namespace KimaiPlugin\CustomerPortalBundle\Tests\Service;
 
+use App\Entity\Customer;
 use App\Entity\Project;
 use KimaiPlugin\CustomerPortalBundle\Entity\SharedProjectTimesheet;
 use KimaiPlugin\CustomerPortalBundle\Model\RecordMergeMode;
 use KimaiPlugin\CustomerPortalBundle\Repository\SharedProjectTimesheetRepository;
 use KimaiPlugin\CustomerPortalBundle\Service\ManageService;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\PasswordHasher\Hasher\PasswordHasherFactoryInterface;
 use Symfony\Component\PasswordHasher\PasswordHasherInterface;
 
-/**
- * @covers \KimaiPlugin\CustomerPortalBundle\Service\ManageService
- */
+#[CoversClass(ManageService::class)]
 class ManageServiceTest extends TestCase
 {
     private ManageService $service;
@@ -82,10 +82,18 @@ class ManageServiceTest extends TestCase
         self::assertNotNull($saved->getPassword());
     }
 
-    public function testCreateInvalidProject(): void
+    public function testCreateForCustomerWithoutProject(): void
     {
-        $this->expectException(\InvalidArgumentException::class);
-        $this->service->create(new SharedProjectTimesheet());
+        $customer = new Customer('Customer');
+        $sharedProjectTimesheet = new SharedProjectTimesheet();
+        $sharedProjectTimesheet->setCustomer($customer);
+
+        $saved = $this->service->create($sharedProjectTimesheet);
+
+        self::assertNotNull($saved->getShareKey());
+        self::assertSame($customer, $saved->getCustomer());
+        self::assertNull($saved->getProject());
+        self::assertSame(SharedProjectTimesheet::TYPE_CUSTOMER, $saved->getType());
     }
 
     public function testUpdateSuccess(): void
